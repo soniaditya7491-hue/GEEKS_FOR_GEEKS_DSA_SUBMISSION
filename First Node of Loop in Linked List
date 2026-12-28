@@ -1,0 +1,35 @@
+/*
+class Node {
+    int data;
+    Node next;
+
+    Node(int x)
+    {
+        data = x;
+        next = null;
+    }
+};
+*/
+
+class Solution {
+    public int cycleStart(Node head) {
+        // code here
+         Set<Node>st=new HashSet<Node>();
+
+         Node temp=head;
+         
+         while(temp!=null)
+         {
+            if(st.contains(temp))
+            {
+                return temp.data;
+            }
+            st.add(temp);
+            temp=temp.next;
+            
+            
+         }
+
+        return -1;
+    }
+}
